@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<title>U_EdgeDesk 사용 설명서 — 마크다운·텍스트 편집기</title>
+<link rel="stylesheet" href="help.css" />
+<script src="help.js"></script>
+</head>
+<body>
+<nav class="top"><strong>U_EdgeDesk 사용 설명서</strong>
+  <a href="index.html">처음 사용</a><a href="image.html">이미지</a><a href="pdf.html">PDF</a><a href="html.html">HTML</a><a href="video.html">동영상</a><a class="here" href="markdown.html">마크다운·텍스트</a>
+</nav>
+<div class="wrap">
+<aside class="toc"><b>이 페이지</b>
+<ol>
+  <li><a href="#screen">화면 구성</a></li>
+  <li><a href="#format">서식 도구</a></li>
+  <li><a href="#syntax">마크다운 문법 요약</a></li>
+  <li><a href="#preview">미리보기</a></li>
+  <li><a href="#export">HTML·PDF 로 내보내기</a></li>
+  <li><a href="#text">일반 텍스트(.txt)</a></li>
+  <li><a href="#keys">단축키</a></li>
+  <li><a href="#limits">알아 둘 점</a></li>
+</ol>
+</aside>
+<main>
+<h1>마크다운·텍스트 편집기</h1>
+<p class="lead">마크다운 문서를 서식 도구로 쉽게 쓰고, 옆의 미리보기로 결과를 바로 봅니다. 일반 텍스트(.txt)도 편집합니다.</p>
+
+<h2 id="screen">화면 구성</h2>
+<figure><img src="img/markdown-overview.png" alt="마크다운 편집기 화면" /><figcaption>문서.md 를 연 상태</figcaption></figure>
+<ol class="parts">
+  <li><span class="num">1</span><b>도구 막대</b> — 새 문서·저장, 서식 단추, 미리보기 켜기/끄기, <b>HTML 내보내기</b>, <b>인쇄 / PDF</b>.</li>
+  <li><span class="num">2</span><b>편집기</b> — 마크다운 구문 강조(코드 블록 안 언어별 강조 포함), 긴 줄은 줄바꿈해 표시.</li>
+  <li><span class="num">3</span><b>미리보기</b> — 표·체크리스트·취소선·각주까지 GitHub 식으로 그립니다. 편집기 스크롤을 따라갑니다.</li>
+  <li><span class="num">4</span><b>상태 표시줄</b> — 줄·열, 글자 수(공백 제외)·단어 수, 문서 종류, 인코딩, 저장 상태.</li>
+</ol>
+
+<h2 id="format">서식 도구</h2>
+<figure><img src="img/markdown-toolbar.png" alt="서식 단추" /><figcaption>서식 단추 — 글자를 고르고 누르면 그 부분에, 고르지 않으면 커서 위치에 적용</figcaption></figure>
+<table>
+  <tr><th>단추</th><th>동작</th><th>단축키</th></tr>
+  <tr><td><b>B</b> / <i>I</i> / S</td><td>굵게 / 기울임 / 취소선</td><td><kbd>Ctrl</kbd>+<kbd>B</kbd> / <kbd>Ctrl</kbd>+<kbd>I</kbd></td></tr>
+  <tr><td>H</td><td>제목 (<code>## </code>, 다시 누르면 해제)</td><td></td></tr>
+  <tr><td>• / 1. / ☑</td><td>목록 / 번호 목록 / 체크리스트 (다시 누르면 해제)</td><td></td></tr>
+  <tr><td>“</td><td>인용</td><td></td></tr>
+  <tr><td>&lt;/&gt;</td><td>코드 블록</td><td></td></tr>
+  <tr><td>🔗</td><td>링크</td><td><kbd>Ctrl</kbd>+<kbd>K</kbd></td></tr>
+  <tr><td>🖼</td><td>이미지</td><td></td></tr>
+  <tr><td>▦</td><td>표</td><td></td></tr>
+  <tr><td>—</td><td>구분선</td><td></td></tr>
+</table>
+
+<h2 id="syntax">마크다운 문법 요약</h2>
+<table>
+  <tr><th>쓰는 법</th><th>결과</th></tr>
+  <tr><td><code># 제목</code>, <code>## 소제목</code></td><td>제목 (단계 1~6)</td></tr>
+  <tr><td><code>**굵게**</code>, <code>*기울임*</code>, <code>~~취소~~</code></td><td><b>굵게</b>, <i>기울임</i>, <s>취소</s></td></tr>
+  <tr><td><code>- 항목</code>, <code>1. 항목</code></td><td>목록, 번호 목록</td></tr>
+  <tr><td><code>- [ ] 할 일</code>, <code>- [x] 끝남</code></td><td>체크리스트</td></tr>
+  <tr><td><code>&gt; 인용</code></td><td>인용문</td></tr>
+  <tr><td><code>[글](주소)</code>, <code>![설명](그림.png)</code></td><td>링크, 그림</td></tr>
+  <tr><td><code>| 가 | 나 |</code> + <code>|---|---|</code></td><td>표 (<code>:---:</code> 가운데 정렬)</td></tr>
+  <tr><td><code>```rust</code> … <code>```</code></td><td>코드 블록 (언어별 강조)</td></tr>
+  <tr><td><code>글[^1]</code> + <code>[^1]: 설명</code></td><td>각주</td></tr>
+</table>
+
+<h2 id="preview">미리보기</h2>
+<ul>
+  <li>제목에는 자동으로 앵커가 붙어 <code>[이동](#제목-이름)</code> 같은 문서 안 링크가 됩니다(한글 포함).</li>
+  <li>Windows 앱은 같은 폴더의 그림을 상대 경로로 보여 줍니다.</li>
+  <li>도구 막대의 <b>미리보기</b>로 켜고 끕니다.</li>
+</ul>
+
+<h2 id="export">HTML·PDF 로 내보내기</h2>
+<ul>
+  <li><b>HTML 내보내기</b>: 스타일이 들어간 HTML 파일 하나로 저장합니다. 그대로 브라우저에서 열거나 공유할 수 있습니다.</li>
+  <li><b>인쇄 / PDF</b>: 인쇄 창이 열립니다. 프린터에서 <b>Microsoft Print to PDF</b>를 고르면 PDF 로 저장됩니다.</li>
+</ul>
+
+<h2 id="text">일반 텍스트(.txt)</h2>
+<figure><img src="img/markdown-text.png" alt="텍스트 파일" /><figcaption>메모.txt — 일반 텍스트 모드</figcaption></figure>
+<ol class="parts">
+  <li><span class="num">1</span><b>편집기</b> — 서식 도구와 미리보기 없이 글만 편집합니다.</li>
+  <li><span class="num">2</span><b>상태 표시줄</b> — 인코딩을 자동으로 알아내 원래 인코딩 그대로 저장합니다(EUC-KR 등). 깨져 보이면 여기서 바꿉니다.</li>
+</ol>
+<p>다른 프로그램이 파일을 바꾸면 창으로 돌아올 때 다시 불러옵니다(고치는 중이면 물어봄).</p>
+
+<h2 id="keys">단축키</h2>
+<table>
+  <tr><th>단축키</th><th>동작</th></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>B</kbd> / <kbd>Ctrl</kbd>+<kbd>I</kbd> / <kbd>Ctrl</kbd>+<kbd>K</kbd></td><td>굵게 / 기울임 / 링크</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>N</kbd> / <kbd>Ctrl</kbd>+<kbd>S</kbd> / <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></td><td>새 문서 / 저장 / 다른 이름으로 저장</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>F</kbd></td><td>찾기·바꾸기</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>W</kbd>, <kbd>Ctrl</kbd>+<kbd>Tab</kbd></td><td>탭 닫기, 다음 탭</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Y</kbd></td><td>실행 취소 / 다시 실행</td></tr>
+</table>
+
+<h2 id="limits">알아 둘 점</h2>
+<ul>
+  <li>마크다운 안의 HTML 은 그대로 그려집니다(미리보기는 격리되어 있어 안전합니다).</li>
+  <li>그림을 붙여넣기·끌어다 놓기로 넣는 기능은 없습니다. 웹 버전은 상대 경로 그림을 보여 주지 못합니다.</li>
+</ul>
+</main>
+</div>
+</body>
+</html>

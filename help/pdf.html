@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<title>U_EdgeDesk 사용 설명서 — PDF 편집기</title>
+<link rel="stylesheet" href="help.css" />
+<script src="help.js"></script>
+</head>
+<body>
+<nav class="top"><strong>U_EdgeDesk 사용 설명서</strong>
+  <a href="index.html">처음 사용</a><a href="image.html">이미지</a><a class="here" href="pdf.html">PDF</a><a href="html.html">HTML</a><a href="video.html">동영상</a><a href="markdown.html">마크다운·텍스트</a>
+</nav>
+<div class="wrap">
+<aside class="toc"><b>이 페이지</b>
+<ol>
+  <li><a href="#screen">화면 구성</a></li>
+  <li><a href="#tools">도구 한눈에</a></li>
+  <li><a href="#pages">페이지 다루기</a></li>
+  <li><a href="#annot">주석 달기</a></li>
+  <li><a href="#stamp">도장·서명 그림</a></li>
+  <li><a href="#text">텍스트 넣기</a></li>
+  <li><a href="#edit">기존 글자·문단 고치기</a></li>
+  <li><a href="#image">이미지 넣기·바꾸기</a></li>
+  <li><a href="#redact">영역 가리기</a></li>
+  <li><a href="#search">검색·글자 복사</a></li>
+  <li><a href="#docmenu">문서 메뉴</a></li>
+  <li><a href="#decor">워터마크·쪽 번호</a></li>
+  <li><a href="#crop">자르기·분할·변환</a></li>
+  <li><a href="#outline">목차·문서 속성</a></li>
+  <li><a href="#forms">양식 만들기·채우기</a></li>
+  <li><a href="#ocr">글자 인식(OCR)</a></li>
+  <li><a href="#security">암호</a></li>
+  <li><a href="#sign">디지털 서명</a></li>
+  <li><a href="#save">저장할 때</a></li>
+  <li><a href="#keys">단축키</a></li>
+  <li><a href="#limits">알아 둘 점</a></li>
+</ol>
+</aside>
+<main>
+<h1>PDF 편집기</h1>
+<p class="lead">PDF 를 보고, 주석을 달고, 원래 글자와 이미지를 고치고, 페이지를 정리하고, 양식·서명·암호까지 다루는 편집기입니다. 고친 내용은 저장할 때 한 번에 PDF 로 기록됩니다.</p>
+
+<h2 id="screen">화면 구성</h2>
+<figure><img src="img/pdf-overview.png" alt="PDF 편집기 화면" /><figcaption>시험 문서를 연 상태</figcaption></figure>
+<ol class="parts">
+  <li><span class="num">1</span><b>파일 단추</b> — 열기, 새 PDF, 저장, 다른 이름으로 저장, <b>이미지 → PDF</b>, <b>문서</b> 메뉴.</li>
+  <li><span class="num">2</span><b>도구</b> — 선택·텍스트 선택·펜·형광펜 등 (아래 <a href="#tools">도구 한눈에</a>). 앞에 실행 취소/다시 실행(↶ ↷).</li>
+  <li><span class="num">3</span><b>옵션</b> — 색, 굵기, 사각형·타원 채우기 색, <b>주석 평탄화</b>. 주석을 고른 채 바꾸면 그 주석이 바뀝니다.</li>
+  <li><span class="num">4</span><b>검색</b> — 문서 안의 글자 찾기 (<kbd>Ctrl</kbd>+<kbd>F</kbd>), ▲▼로 이전/다음 결과.</li>
+  <li><span class="num">5</span><b>옆 패널</b> — <b>페이지</b> 탭(썸네일과 페이지 단추)과 <b>목차</b> 탭.</li>
+  <li><span class="num">6</span><b>페이지 보기</b> — 주석을 그리고 고르는 곳. <kbd>Ctrl</kbd>+휠로 확대/축소.</li>
+  <li><span class="num">7</span><b>상태 표시줄</b> — 현재 쪽/전체, 확대 비율과 단추(− 폭 맞춤 100% +), 현재 도구.</li>
+</ol>
+<figure><img src="img/pdf-toolbar.png" alt="도구 막대" /><figcaption>도구 막대 전체 — 단추에 마우스를 올리면 이름과 단축키가 나옵니다</figcaption></figure>
+
+<h2 id="tools">도구 한눈에</h2>
+<table>
+  <tr><th>도구 (키)</th><th>쓰는 법</th></tr>
+  <tr><td>선택/이동 <kbd>V</kbd></td><td>주석을 누르면 선택, 끌면 이동, 오른쪽 아래 손잡이로 크기 조절. <kbd>Delete</kbd> 삭제. 텍스트·메모·고친 글자·양식 칸은 더블클릭으로 다시 편집. 양식 칸에 값을 넣을 때도 이 도구</td></tr>
+  <tr><td>텍스트 선택 <kbd>C</kbd></td><td>페이지 글자를 끌어서 선택하고 <kbd>Ctrl</kbd>+<kbd>C</kbd>로 복사</td></tr>
+  <tr><td>펜 <kbd>P</kbd></td><td>자유 곡선</td></tr>
+  <tr><td>형광펜 <kbd>H</kbd></td><td>글자 위를 끌면 그 글자 범위, 빈 곳을 끌면 사각형 영역</td></tr>
+  <tr><td>밑줄 <kbd>U</kbd> · 취소선 <kbd>K</kbd></td><td>글자 위를 끌어 범위 지정 (여러 줄 가능)</td></tr>
+  <tr><td>사각형 <kbd>R</kbd> · 타원 <kbd>O</kbd></td><td>끌어서 그림. 옵션의 <b>채우기</b>를 켜면 안을 채움</td></tr>
+  <tr><td>선 <kbd>L</kbd> · 화살표 <kbd>A</kbd></td><td>끌어서 그림. <kbd>Shift</kbd>: 45° 단위</td></tr>
+  <tr><td>메모 <kbd>N</kbd></td><td>누른 곳에 스티키 노트. 마우스를 올리면 내용이 보임</td></tr>
+  <tr><td>양식 칸 <kbd>F</kbd></td><td>끌어서 글자 칸·체크 상자·라디오·목록 만들기 (<a href="#forms">양식</a>)</td></tr>
+  <tr><td>텍스트 <kbd>T</kbd></td><td>누른 곳에 글 넣기 (실제 글자로 저장)</td></tr>
+  <tr><td>기존 텍스트 수정 <kbd>E</kbd></td><td>원래 PDF 의 글자 줄·문단을 눌러 고치기</td></tr>
+  <tr><td>이미지 <kbd>I</kbd></td><td>누른 곳에 그림 파일 넣기</td></tr>
+  <tr><td>기존 이미지 교체·삭제 <kbd>M</kbd></td><td>원래 PDF 의 그림을 눌러 바꾸거나 지우기</td></tr>
+  <tr><td>도장 <kbd>S</kbd> · 서명 <kbd>G</kbd></td><td>승인·검토 완료 등 도장, 손으로 그린 서명</td></tr>
+  <tr><td>영역 가리기 <kbd>X</kbd></td><td>끈 영역의 내용을 저장할 때 실제로 지우고 검게 칠함</td></tr>
+  <tr><td>페이지 자르기 <kbd>Q</kbd></td><td>끌어서 보일 영역 지정</td></tr>
+</table>
+
+<h2 id="pages">페이지 다루기</h2>
+<figure class="small"><img src="img/pdf-pages.png" alt="페이지 패널" /><figcaption>옆 패널의 페이지 탭</figcaption></figure>
+<ol class="parts">
+  <li><span class="num">1</span><b>페이지 단추</b> — ⟲ ⟳ 회전, 복제, 삭제, 빈 페이지 삽입, <b>PDF 삽입</b>(다른 PDF 의 페이지를 현재 쪽 뒤에 — 병합), <b>추출</b>(고른 페이지만 새 PDF 로 저장).</li>
+  <li><span class="num">2</span><b>썸네일</b> — 누르면 그 쪽으로 이동. <kbd>Ctrl</kbd>/<kbd>Shift</kbd>+클릭으로 여러 쪽 고르기, 끌어서 순서 바꾸기. 페이지 단추는 고른 쪽들에 적용됩니다.</li>
+</ol>
+<p><kbd>PageUp</kbd>/<kbd>PageDown</kbd>으로 쪽 이동, <kbd>Ctrl</kbd>+<kbd>A</kbd>로 모든 쪽 고르기.</p>
+
+<h2 id="annot">주석 달기</h2>
+<figure><img src="img/pdf-annotations.png" alt="여러 주석" /><figcaption>글자 형광펜·밑줄, 펜, 타원, 화살표, 메모(오른쪽 노란 아이콘), 도장</figcaption></figure>
+<ol class="steps">
+  <li>도구를 고르고 옵션 막대에서 <b>색·굵기·채우기</b>를 정합니다.</li>
+  <li>페이지 위에서 끌거나 누릅니다.</li>
+  <li>고치려면 선택 도구(<kbd>V</kbd>)로 주석을 눌러 옮기거나, 옵션 막대에서 색·굵기를 바꿉니다. <kbd>Delete</kbd>로 지웁니다.</li>
+</ol>
+<div class="tip"><b>진짜 PDF 주석으로 저장됩니다.</b> 펜·형광펜·밑줄·취소선·사각형·타원·선·메모는 표준 PDF 주석이 되어 Acrobat 같은 다른 프로그램에서도 주석으로 보이고, 다시 열면 여기서 계속 고칠 수 있습니다. 다른 프로그램에서 단 같은 종류의 주석도 고치거나 지울 수 있습니다. 주석을 페이지에 굳혀(평탄화) 고칠 수 없게 하려면 옵션의 <b>주석 평탄화</b>를 켜고 저장하세요.</div>
+
+<h2 id="stamp">도장·서명 그림</h2>
+<figure class="small"><img src="img/pdf-stamp-dialog.png" alt="도장 대화상자" /><figcaption>도장 (<kbd>S</kbd>): 종류(승인·검토 완료·반려·기밀·초안·사본·확인·직접 입력), 오늘 날짜, 색</figcaption></figure>
+<figure class="small"><img src="img/pdf-signature-dialog.png" alt="서명 그리기" /><figcaption>서명 (<kbd>G</kbd>)</figcaption></figure>
+<ol class="parts">
+  <li><span class="num">1</span><b>그리기 칸</b> — 마우스나 펜으로 서명을 그립니다(펜 압력 반영). 그린 부분만 잘라 넣습니다.</li>
+  <li><span class="num">2</span><b>색·지우기</b> — 서명 색, 다시 그리기.</li>
+</ol>
+<p><b>이 서명 저장</b>을 켜면 최근 5개를 기억해 두었다가 다음에 목록에서 고를 수 있습니다. 도장·서명은 누른 곳 가운데에 들어가며, 선택 도구로 옮기고 크기를 조절합니다. 인증서로 하는 법적 효력의 서명은 <a href="#sign">디지털 서명</a>을 보세요.</p>
+
+<h2 id="text">텍스트 넣기</h2>
+<p>텍스트 도구(<kbd>T</kbd>)로 페이지를 누르면 대화상자가 열립니다. 내용(여러 줄), <b>글꼴</b>(설치된 글꼴, 한글 글꼴 먼저), 크기, 색을 정합니다. 넣은 텍스트는 선택 도구로 옮기고, 더블클릭으로 다시 고칩니다.</p>
+<p>저장하면 쓰인 글자만 담은 글꼴을 PDF 에 넣어 <b>실제 글자</b>로 기록하므로 검색·선택·복사가 됩니다. 글꼴을 넣을 수 없으면(임베딩 금지 글꼴 등) 그 텍스트만 그림으로 저장됩니다.</p>
+
+<h2 id="edit">기존 글자·문단 고치기</h2>
+<figure><img src="img/pdf-retext-dialog.png" alt="기존 텍스트 수정" /><figcaption>기존 텍스트 수정 (<kbd>E</kbd>) — 누른 줄의 내용이 채워집니다</figcaption></figure>
+<ol class="steps">
+  <li><b>기존 텍스트 수정</b>(<kbd>E</kbd>) 도구로 고칠 글자를 누릅니다.</li>
+  <li>그 줄이 여러 줄 <b>문단</b>에 속하면 문단 전체가, 아니면 그 줄 전체가 대화상자에 채워집니다. 문단에서 <b>누른 줄만</b>을 고를 수도 있습니다.</li>
+  <li>내용·글꼴·크기·색을 고치고 확인. 내용을 비우면 그 줄(문단)이 지워집니다.</li>
+</ol>
+<ul>
+  <li>저장할 때 원래 글자를 PDF 내용에서 <b>실제로 지우고</b>, 같은 자리에 새 글자를 씁니다. 저장 전에는 흰 덮개와 새 글자로 미리 보입니다.</li>
+  <li>문단은 원래 문단 폭에 맞춰 다시 줄바꿈하고, 원래 줄 간격과 첫 줄 위치로 씁니다(왼쪽 정렬).</li>
+  <li>굵게 등이 섞인 줄도 한 줄로 다룹니다. 새 글자는 한 가지 글꼴·크기·색으로 쓰입니다.</li>
+</ul>
+
+<h2 id="image">이미지 넣기·바꾸기</h2>
+<ul>
+  <li><b>이미지</b>(<kbd>I</kbd>): 누른 곳에 그림 파일(PNG·JPG·WebP·BMP·GIF)을 넣습니다. 선택 도구로 옮기고 크기를 조절합니다.</li>
+  <li><b>기존 이미지 교체·삭제</b>(<kbd>M</kbd>): PDF 에 원래 있던 그림을 누르면 다른 그림으로 바꾸거나(같은 자리, 비율 유지) 지울 수 있습니다. 쓰이지 않게 된 그림 데이터는 파일에서도 빠집니다.</li>
+</ul>
+
+<h2 id="redact">영역 가리기</h2>
+<figure><img src="img/pdf-redact.png" alt="영역 가리기" /><figcaption>저장 전: 반투명 검정 + 빨간 점선. 저장하면 완전히 검게 칠해지고 안의 내용은 삭제됩니다</figcaption></figure>
+<p>개인정보 등을 <b>완전히 없앨 때</b> 씁니다. 그 위에 검은 상자를 얹는 것이 아니라, 저장할 때 영역 안의 글자(글자 단위)·그림 픽셀·주석을 PDF 에서 실제로 지웁니다. 지우지 못한 내용이 있으면 저장 후 경고로 알려 줍니다.</p>
+<div class="warn">가린 내용은 되돌릴 수 없습니다. 원본 파일은 따로 보관한 뒤 <b>다른 이름으로 저장</b>하세요.</div>
+
+<h2 id="search">검색·글자 복사</h2>
+<figure><img src="img/pdf-search.png" alt="검색" /><figcaption>검색 결과는 노란색, 현재 결과는 진하게 표시하고 그 위치로 이동합니다</figcaption></figure>
+<ol class="parts">
+  <li><span class="num">1</span><b>검색 칸</b> — 입력하면 결과 수가 나옵니다. <kbd>Enter</kbd> 다음, <kbd>Shift</kbd>+<kbd>Enter</kbd> 이전, <kbd>Esc</kbd> 지우기.</li>
+</ol>
+<p>글자를 복사하려면 텍스트 선택 도구(<kbd>C</kbd>)로 끌어서 고른 뒤 <kbd>Ctrl</kbd>+<kbd>C</kbd>. 스캔한 PDF 는 먼저 <a href="#ocr">글자 인식</a>을 하세요.</p>
+
+<h2 id="docmenu">문서 메뉴</h2>
+<figure class="small"><img src="img/pdf-menu-doc.png" alt="문서 메뉴" /><figcaption>도구 막대의 <b>문서</b> 메뉴</figcaption></figure>
+<p>워터마크·머리글/바닥글, 페이지 자르기, 분할 저장, 이미지로 내보내기, 글자 인식, 디지털 서명, 문서 속성, 목차, 암호를 여기서 합니다.</p>
+
+<h2 id="decor">워터마크·쪽 번호</h2>
+<figure class="small"><img src="img/pdf-watermark-dialog.png" alt="워터마크 대화상자" /><figcaption>워터마크: 글자, 글꼴, 크기, 색, 불투명도, 각도, 적용 범위</figcaption></figure>
+<figure class="small"><img src="img/pdf-header-dialog.png" alt="머리글·바닥글 대화상자" /><figcaption>머리글·바닥글: 위·아래 각각 왼쪽·가운데·오른쪽 칸</figcaption></figure>
+<p>머리글·바닥글 칸에는 다음 기호를 쓸 수 있습니다: <code>{쪽}</code> 쪽 번호, <code>{전체}</code> 전체 쪽 수, <code>{날짜}</code> 오늘 날짜, <code>{파일}</code> 파일 이름. 예: <code>{쪽} / {전체}</code>. 시작 번호와 여백도 정합니다.</p>
+<figure><img src="img/pdf-watermark.png" alt="워터마크와 쪽 번호" /><figcaption>"기밀" 워터마크와 아래 가운데 쪽 번호(1 / 3)</figcaption></figure>
+<p>다시 적용하면 바뀌고(겹치지 않음), <b>워터마크 제거</b>·<b>머리글·바닥글 제거</b>로 한꺼번에 뺍니다. 저장하면 실제 글자로 들어갑니다. 쪽 번호는 넣을 때의 페이지 순서로 정해지므로, 순서를 바꾼 뒤에는 다시 적용하세요.</p>
+
+<h2 id="crop">자르기·분할·변환</h2>
+<ul>
+  <li><b>페이지 자르기</b>(<kbd>Q</kbd>): 페이지에서 보일 영역을 끌면 <i>이 페이지 / 선택한 페이지 / 모든 페이지</i> 중 어디에 적용할지 묻습니다. <b>자르기 해제</b>로 되돌립니다.</li>
+  <li><b>분할 저장</b>: N쪽마다 나눠 <code>이름_1.pdf</code>, <code>이름_2.pdf</code> … 로 저장합니다.</li>
+  <li><b>페이지를 이미지로 내보내기</b>: PNG/JPEG, 해상도(DPI), 범위. 저장 전 주석도 포함됩니다.</li>
+  <li><b>이미지 → PDF</b>(도구 막대 단추): 그림 여러 장을 골라 한 장 = 한 쪽인 새 PDF 를 만듭니다.</li>
+</ul>
+
+<h2 id="outline">목차·문서 속성</h2>
+<figure class="small"><img src="img/pdf-outline.png" alt="목차 패널" /><figcaption>옆 패널의 목차 탭</figcaption></figure>
+<ol class="parts">
+  <li><span class="num">1</span><b>탭</b> — 페이지 / 목차.</li>
+  <li><span class="num">2</span><b>목차 단추</b> — <b>+ 추가</b>(현재 쪽으로 가는 항목), 이름, <b>쪽</b>(고른 항목이 현재 쪽을 가리키게), 삭제, ↑ ↓ 순서, → ← 들여쓰기/내어쓰기.</li>
+  <li><span class="num">3</span><b>목차</b> — 누르면 그 쪽으로 이동, 더블클릭으로 이름 바꾸기. 오른쪽 숫자는 쪽 번호.</li>
+</ol>
+<p>원래 PDF 의 목차를 읽어 보여 주며, 고치면 저장할 때 새 목차로 기록합니다. <b>문서 속성</b>에서는 제목·작성자·주제·키워드를 정합니다.</p>
+<figure class="small"><img src="img/pdf-info-dialog.png" alt="문서 속성" /></figure>
+
+<h2 id="forms">양식 만들기·채우기</h2>
+<h3>양식 칸 만들기</h3>
+<figure class="small"><img src="img/pdf-field-dialog.png" alt="양식 칸 대화상자" /><figcaption>양식 칸 도구(<kbd>F</kbd>)로 상자를 끈 뒤 나오는 설정</figcaption></figure>
+<table>
+  <tr><th>종류</th><th>설정</th></tr>
+  <tr><td>글자 칸</td><td>이름, 기본값, 글자 크기(0 = 칸에 맞춤), 여러 줄</td></tr>
+  <tr><td>체크 상자</td><td>이름, 처음에 켜기</td></tr>
+  <tr><td>라디오 단추</td><td><b>같은 이름끼리 한 묶음</b>(하나만 고를 수 있음), 단추마다 값, 처음에 켜기</td></tr>
+  <tr><td>콤보 상자·목록 상자</td><td>선택지(쉼표로 구분), 기본값</td></tr>
+</table>
+<figure><img src="img/pdf-fields.png" alt="만든 양식 칸" /><figcaption>저장 전 양식 칸 — 종류 표시와 이름(T 성명, ☑ 동의, ▾ 지역)</figcaption></figure>
+<p>저장 전에는 선택 도구로 옮기고 지우며, 더블클릭으로 설정을 바꿉니다. 저장하면 표준 PDF 양식이 되어 누구나 채울 수 있습니다.</p>
+<h3>양식 채우기</h3>
+<p>양식이 있는 PDF 를 열면 칸이 파란 입력 칸으로 보입니다. 선택 도구(<kbd>V</kbd>)로 칸을 눌러 입력하거나 고르고, 저장하면 값이 파일에 기록됩니다.</p>
+
+<h2 id="ocr">글자 인식 (OCR)</h2>
+<figure class="small"><img src="img/pdf-ocr-dialog.png" alt="글자 인식 대화상자" /><figcaption>문서 &gt; 글자 인식: 언어, 적용 범위, 글자가 이미 있는 쪽 건너뛰기</figcaption></figure>
+<p>스캔한 PDF 처럼 글자가 그림으로만 된 문서를 <b>검색·선택·복사</b>할 수 있게 만듭니다. Windows 에 들어 있는 인식기를 쓰므로 따로 받을 것이 없습니다(한국어 Windows 는 한국어 인식). 인식하면 단어마다 파란 점선 상자가 보이고(마우스를 올리면 인식한 글), 저장하면 보이지 않는 글자로 들어갑니다. <b>Windows 앱에서만</b> 됩니다.</p>
+
+<h2 id="security">암호</h2>
+<figure class="small"><img src="img/pdf-security-dialog.png" alt="암호 설정" /><figcaption>문서 &gt; 암호 설정 (AES-256)</figcaption></figure>
+<ul>
+  <li><b>여는 암호</b>: 파일을 열 때 필요한 암호. 비우면 누구나 열 수 있고 권한만 제한됩니다.</li>
+  <li><b>권한 암호</b>: 인쇄·복사·수정 제한을 풀 수 있는 암호. 비우면 여는 암호와 같습니다.</li>
+  <li>저장할 때 암호가 걸립니다. <b>암호 해제</b>로 설정을 지웁니다.</li>
+  <li><b>암호 PDF 열기</b>: 암호를 묻습니다. 권한 암호, 또는 수정이 허용된 여는 암호여야 편집할 수 있습니다. 연 문서를 저장하면 암호 없이 저장되므로 필요하면 다시 설정하세요.</li>
+</ul>
+
+<h2 id="sign">디지털 서명</h2>
+<figure class="small"><img src="img/pdf-sign-dialog.png" alt="디지털 서명" /><figcaption>문서 &gt; 디지털 서명 — 인증서 파일을 고른 뒤</figcaption></figure>
+<ol class="steps">
+  <li>문서를 먼저 저장합니다(저장 안 된 고침이 있으면 저장할지 묻습니다).</li>
+  <li><b>문서 &gt; 디지털 서명</b> → 인증서 파일(<code>.pfx</code>/<code>.p12</code>)을 고릅니다.</li>
+  <li>인증서 암호, 사유, 장소를 넣고, <b>서명 표시</b>를 켜면 현재 쪽 오른쪽 아래에 서명자·시각·사유 상자가 들어갑니다.</li>
+  <li>확인하면 저장된 파일 뒤에 서명이 덧붙여집니다(PAdES, SHA-256). 원래 내용과 먼저 있던 서명은 그대로입니다.</li>
+</ol>
+<ul>
+  <li><b>서명 확인</b>: 서명마다 서명한 뒤 내용이 바뀌지 않았는지, 서명 뒤에 덧붙인 수정이 있는지 알려 줍니다. 인증서 발급 기관을 믿을 수 있는지(공인 여부)는 확인하지 않습니다.</li>
+  <li><b>서명용 인증서 만들기</b>: 시험·내부용 자체 서명 인증서(.pfx)를 만듭니다. 다른 사람에게 신원을 보증하지는 않습니다.</li>
+</ul>
+<figure class="small"><img src="img/pdf-cert-dialog.png" alt="인증서 만들기" /></figure>
+<div class="warn">서명된 PDF 를 고쳐서 저장하면 기존 서명이 무효가 됩니다. 열 때 알려 주고, 저장 전에 한 번 더 묻습니다.</div>
+
+<h2 id="save">저장할 때</h2>
+<ul>
+  <li>모든 고침(페이지·주석·글자 수정·꾸밈·양식)은 저장할 때 한 번에 PDF 로 기록됩니다. 그 전까지는 <kbd>Ctrl</kbd>+<kbd>Z</kbd>로 얼마든지 되돌릴 수 있습니다.</li>
+  <li>저장하면 문서를 다시 열어 새로 시작합니다(실행 취소 기록도 새로). 주석·양식 칸·목차는 다시 편집할 수 있고, 텍스트·이미지·글자 수정·가리기·워터마크는 페이지 내용이 됩니다.</li>
+  <li>저장 중 확인할 것(가리기에서 지우지 못한 내용 등)이 있으면 경고로 알려 줍니다.</li>
+</ul>
+
+<h2 id="keys">단축키</h2>
+<table>
+  <tr><th>단축키</th><th>동작</th></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>O</kbd> / <kbd>Ctrl</kbd>+<kbd>N</kbd></td><td>열기 / 새 PDF</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>S</kbd> / <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></td><td>저장 / 다른 이름으로 저장</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Y</kbd></td><td>실행 취소 / 다시 실행</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>F</kbd></td><td>검색</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>A</kbd></td><td>모든 페이지 고르기</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+휠, <kbd>Ctrl</kbd>+<kbd>+</kbd>/<kbd>-</kbd></td><td>확대/축소</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>0</kbd> / <kbd>Ctrl</kbd>+<kbd>1</kbd></td><td>폭 맞춤 / 100%</td></tr>
+  <tr><td><kbd>PageUp</kbd> / <kbd>PageDown</kbd></td><td>이전 / 다음 쪽</td></tr>
+  <tr><td><kbd>Delete</kbd> / <kbd>Esc</kbd></td><td>고른 주석 삭제 / 선택 해제</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>W</kbd>, <kbd>Ctrl</kbd>+<kbd>Tab</kbd></td><td>탭 닫기, 다음 탭</td></tr>
+  <tr><td>도구 키</td><td>V C P H U K R O L A N F T E I M S G X Q (<a href="#tools">도구 한눈에</a>)</td></tr>
+</table>
+
+<h2 id="limits">알아 둘 점</h2>
+<ul>
+  <li>새로 쓰는 글자는 원래 글꼴이 아니라 고른 시스템 글꼴(기본 한글 글꼴)로 씁니다. 문단은 왼쪽 정렬로 다시 쓰며, 글이 길어지면 아래 내용과 겹칠 수 있습니다.</li>
+  <li>다른 PDF 를 병합하면 그 PDF 의 목차·양식은 가져오지 않습니다.</li>
+  <li>양식 스크립트는 실행하지 않습니다. 저장한 양식 칸은 채우기만 됩니다.</li>
+  <li>영역 가리기는 선·도형 같은 벡터 그림은 덮기만 합니다.</li>
+  <li>웹 버전: 글자 인식 없음, 한글 글꼴은 브라우저의 로컬 글꼴 접근 권한이 필요합니다.</li>
+</ul>
+</main>
+</div>
+</body>
+</html>

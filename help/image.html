@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<title>U_EdgeDesk 사용 설명서 — 이미지 에디터</title>
+<link rel="stylesheet" href="help.css" />
+<script src="help.js"></script>
+</head>
+<body>
+<nav class="top"><strong>U_EdgeDesk 사용 설명서</strong>
+  <a href="index.html">처음 사용</a><a class="here" href="image.html">이미지</a><a href="pdf.html">PDF</a><a href="html.html">HTML</a><a href="video.html">동영상</a><a href="markdown.html">마크다운·텍스트</a>
+</nav>
+<div class="wrap">
+<aside class="toc"><b>이 페이지</b>
+<ol>
+  <li><a href="#screen">화면 구성</a></li>
+  <li><a href="#files">열기·새 이미지·저장</a></li>
+  <li><a href="#tools">도구 상자</a></li>
+  <li><a href="#select">선택</a></li>
+  <li><a href="#transform">자유 변형·자르기</a></li>
+  <li><a href="#paint">칠하기·보정 도구</a></li>
+  <li><a href="#text">텍스트</a></li>
+  <li><a href="#layers">레이어</a></li>
+  <li><a href="#adjust">조정과 필터</a></li>
+  <li><a href="#view">눈금자·안내선·격자</a></li>
+  <li><a href="#menus">메뉴 전체</a></li>
+  <li><a href="#keys">단축키</a></li>
+  <li><a href="#limits">알아 둘 점</a></li>
+</ol>
+</aside>
+<main>
+<h1>이미지 에디터</h1>
+<p class="lead">레이어·선택·자유 변형·조정 레이어·필터·텍스트까지, 사진 편집에서 자주 쓰는 포토샵 기능을 갖춘 편집기입니다. 작업은 레이어를 보존하는 <code>.uedi</code> 프로젝트로 저장하고, PNG·JPEG 등으로 내보냅니다.</p>
+
+<h2 id="screen">화면 구성</h2>
+<figure><img src="img/image-overview.png" alt="이미지 에디터 화면" /><figcaption>사진 하나를 연 상태</figcaption></figure>
+<ol class="parts">
+  <li><span class="num">1</span><b>도구 막대·메뉴</b> — 새 이미지·저장, 실행 취소/다시 실행(↶ ↷), 그리고 <b>이미지·조정·필터·선택·보기·레이어</b> 메뉴.</li>
+  <li><span class="num">2</span><b>도구 상자</b> — 이동·선택·브러시·텍스트 등 도구와 전경색/배경색. 단추에 마우스를 올리면 이름과 단축키가 나옵니다.</li>
+  <li><span class="num">3</span><b>옵션 막대</b> — 고른 도구의 설정(크기·경도·불투명도, 선택 방식, 글꼴 등). 도구를 바꾸면 내용이 바뀝니다.</li>
+  <li><span class="num">4</span><b>캔버스</b> — 이미지를 보고 편집하는 곳. 휠로 확대/축소(커서 기준), <kbd>Space</kbd>를 누른 채 끌면 화면 이동.</li>
+  <li><span class="num">5</span><b>레이어 패널</b> — 혼합 모드·불투명도, 레이어 목록(보이기 눈, 썸네일, 마스크), 아래쪽 단추(추가·복제·순서·병합·그룹·클리핑·잠금·삭제).</li>
+  <li><span class="num">6</span><b>기록 패널</b> — 지금까지의 작업 목록. 누르면 그 단계로 되돌아갑니다(앞뒤 모두).</li>
+  <li><span class="num">7</span><b>상태 표시줄</b> — 확대 비율(맞춤·100%·−/+), 이미지 크기, 커서 위치, 현재 도구 안내.</li>
+</ol>
+
+<h2 id="files">열기·새 이미지·저장</h2>
+<ul>
+  <li><b>열기</b>: PNG·JPEG(EXIF 회전 반영)·WebP·BMP·GIF(첫 프레임)·TIFF·ICO·PSD·<code>.uedi</code>. PSD 는 레이어 이름·위치·보이기·불투명도·혼합 모드·클리핑·그룹을 가져옵니다(텍스트·도형은 그림으로).</li>
+  <li><b>새 이미지</b> (<kbd>Ctrl</kbd>+<kbd>N</kbd>): 너비·높이(px)와 배경(흰색·투명·검정)을 정합니다.</li>
+  <li><b>저장</b> (<kbd>Ctrl</kbd>+<kbd>S</kbd>): 파일 형식은 이름의 확장자로 정해집니다.
+    <table>
+      <tr><th>형식</th><th>내용</th></tr>
+      <tr><td><code>.uedi</code></td><td>U_EdgeDesk 프로젝트 — 레이어·마스크·스타일·텍스트·조정 레이어·안내선을 모두 보존. 다시 고칠 작업은 이 형식으로.</td></tr>
+      <tr><td>PNG</td><td>레이어를 합친 그림, 투명도 유지</td></tr>
+      <tr><td>JPEG</td><td>저장할 때 품질(1~100)을 고름. 투명한 곳은 흰색</td></tr>
+      <tr><td>WebP·BMP·TIFF</td><td>WebP 는 무손실</td></tr>
+    </table>
+  </li>
+</ul>
+<div class="tip">PNG·JPEG 로 저장하면 레이어가 합쳐집니다. 나중에 다시 고칠 생각이면 <code>.uedi</code> 로도 저장해 두세요.</div>
+
+<h2 id="tools">도구 상자</h2>
+<figure class="small"><img src="img/image-toolbox.png" alt="도구 상자" /></figure>
+<table>
+  <tr><th>도구 (키)</th><th>쓰는 법</th></tr>
+  <tr><td>이동 <kbd>V</kbd></td><td>레이어 내용을 끌어서 옮김. 선택 영역이 있으면 그 내용만. 마스크도 함께 움직임. 안내선을 끌어 옮기기도 함</td></tr>
+  <tr><td>자르기 <kbd>C</kbd></td><td>끌어서 영역 → 손잡이로 조정 → <kbd>Enter</kbd> 또는 더블클릭. 캔버스 밖으로 넓히면 캔버스가 커짐</td></tr>
+  <tr><td>사각형·타원 선택 <kbd>M</kbd></td><td>끌어서 선택. <kbd>Shift</kbd>로 정사각형·정원. <kbd>M</kbd>을 다시 누르면 둘이 번갈아 바뀜</td></tr>
+  <tr><td>올가미 선택 <kbd>L</kbd></td><td>자유롭게 그려서 선택</td></tr>
+  <tr><td>마법봉 <kbd>W</kbd></td><td>누른 곳과 비슷한 색을 선택 (옵션: 허용 범위·연속)</td></tr>
+  <tr><td>빠른 선택 <kbd>W</kbd></td><td>붓처럼 끌면 경계를 넘지 않게 선택이 넓어짐. <kbd>Alt</kbd>로 빼기</td></tr>
+  <tr><td>스팟 힐링 <kbd>J</kbd></td><td>잡티를 칠하면 주변의 비슷한 질감으로 자연스럽게 채움</td></tr>
+  <tr><td>브러시 <kbd>B</kbd></td><td>전경색으로 칠함 (크기·경도·불투명도, 펜 압력)</td></tr>
+  <tr><td>지우개 <kbd>E</kbd></td><td>투명하게 지움 (투명 픽셀 잠금이면 배경색으로)</td></tr>
+  <tr><td>복제 도장 <kbd>S</kbd></td><td><kbd>Alt</kbd>+클릭으로 원본 지정 → 칠하면 원본을 복사</td></tr>
+  <tr><td>닷지·번 <kbd>O</kbd></td><td>칠한 곳을 밝게(닷지)·어둡게(번)</td></tr>
+  <tr><td>채우기·그라디언트 <kbd>G</kbd></td><td>채우기: 누른 곳의 비슷한 색 영역을 전경색으로. 그라디언트: 끌어서 선형·원형 (전경→배경/투명)</td></tr>
+  <tr><td>도형 <kbd>U</kbd></td><td>사각형·타원·선. 도형마다 새 레이어</td></tr>
+  <tr><td>텍스트 <kbd>T</kbd></td><td>누른 곳에 바로 입력 (아래 <a href="#text">텍스트</a>)</td></tr>
+  <tr><td>스포이트 <kbd>I</kbd></td><td>누른 곳의 색을 전경색으로 (<kbd>Alt</kbd>: 배경색)</td></tr>
+  <tr><td>손 <kbd>H</kbd></td><td>화면 이동 (<kbd>Space</kbd>를 누른 채 끌어도 됨)</td></tr>
+</table>
+<p>도구 상자 아래의 두 칸은 <b>전경색</b>(위)과 <b>배경색</b>(아래)입니다. 누르면 색을 고르고, ⇄ 또는 <kbd>X</kbd>로 서로 바꿉니다. <kbd>[</kbd> <kbd>]</kbd>로 브러시 크기를 바꿉니다.</p>
+
+<h2 id="select">선택</h2>
+<figure><img src="img/image-selection.png" alt="사각형 선택" /><figcaption>사각형 선택 도구로 영역을 고른 상태</figcaption></figure>
+<ol class="parts">
+  <li><span class="num">1</span><b>선택 방식</b> — 새 선택·더하기·빼기·교차를 옵션 막대에서 고정할 수 있습니다. 누르는 동안만 바꾸려면 <kbd>Shift</kbd>(더하기)·<kbd>Alt</kbd>(빼기)·<kbd>Shift</kbd>+<kbd>Alt</kbd>(교차).</li>
+  <li><span class="num">2</span><b>선택 영역</b> — 점선으로 표시됩니다. 브러시·채우기·필터·지우기는 이 안에서만 적용됩니다.</li>
+</ol>
+<ul>
+  <li><b>선택 테두리만 옮기기</b>: 선택 도구로 선택 안쪽을 끌거나 방향키(<kbd>Shift</kbd>: 10px). 픽셀까지 옮기려면 이동 도구(<kbd>V</kbd>).</li>
+  <li><b>선택 메뉴</b>: 전체 선택 <kbd>Ctrl</kbd>+<kbd>A</kbd>, 해제 <kbd>Ctrl</kbd>+<kbd>D</kbd>, 반전 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd>, 페더(가장자리 부드럽게), 확장·축소, <b>가장자리 다듬기</b>(<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>R</kbd> — 머리카락처럼 복잡한 경계를 다듬고, 선택 안 된 곳을 빨갛게 미리 보여 줌).</li>
+  <li><b>복사·붙여넣기</b>: <kbd>Ctrl</kbd>+<kbd>C</kbd>/<kbd>X</kbd>/<kbd>V</kbd>. 붙여넣기는 새 레이어로 원래 자리에. 다른 프로그램에서 복사한 이미지(화면 캡처 등)도 붙여넣을 수 있고, 복사한 이미지는 Windows 클립보드에도 들어갑니다.</li>
+</ul>
+
+<h2 id="transform">자유 변형·자르기</h2>
+<figure><img src="img/image-transform.png" alt="자유 변형" /><figcaption>선택한 원을 자유 변형하는 중 (<kbd>Ctrl</kbd>+<kbd>T</kbd>)</figcaption></figure>
+<ol class="parts">
+  <li><span class="num">1</span><b>변형 정보와 단추</b> — 가로·세로 비율과 각도, 좌우·상하 뒤집기, 90° 회전, 적용·취소.</li>
+</ol>
+<table>
+  <tr><th>조작</th><th>결과</th></tr>
+  <tr><td>모서리 손잡이 끌기</td><td>크기 (<kbd>Shift</kbd>: 비율 유지)</td></tr>
+  <tr><td>변 손잡이 끌기</td><td>한 방향으로 늘이기</td></tr>
+  <tr><td>상자 밖에서 끌기</td><td>회전 (<kbd>Shift</kbd>: 15° 단위)</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+모서리</td><td>그 모서리만 움직임 — 왜곡·원근</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+변</td><td>기울이기</td></tr>
+  <tr><td><kbd>Enter</kbd> / <kbd>Esc</kbd></td><td>적용 / 취소</td></tr>
+</table>
+<p>선택 영역이 없으면 레이어 전체 내용을 변형합니다. 선택 영역을 변형하면 선택도 함께 변형됩니다. 크기 전체는 <b>이미지 &gt; 이미지 크기</b>, 캔버스만 넓히려면 <b>캔버스 크기</b>(기준 위치 9곳).</p>
+
+<h2 id="paint">칠하기·보정 도구</h2>
+<ul>
+  <li>옵션 막대에서 <b>크기·경도·불투명도</b>를 정합니다. 펜 태블릿은 압력에 따라 굵기가 바뀝니다.</li>
+  <li>레이어에 <b>마스크</b>가 있고 마스크 편집 중이면 칠은 마스크에 들어갑니다(흰색 = 보임, 검정 = 숨김).</li>
+  <li><b>투명 픽셀 잠금</b>(🔒)이 켜진 레이어는 이미 칠해진 곳에만 칠해집니다.</li>
+</ul>
+
+<h2 id="text">텍스트</h2>
+<figure><img src="img/image-text.png" alt="텍스트 입력" /><figcaption>캔버스 위에서 바로 입력하는 중</figcaption></figure>
+<ol class="parts">
+  <li><span class="num">1</span><b>텍스트 옵션</b> — 글꼴(설치된 시스템 글꼴 전체), 크기, 굵게·기울임, 정렬(왼쪽·가운데·오른쪽 — 누른 점 기준), 행간(%), 자간(px). 입력 중에 바꾸면 바로 반영됩니다. 글자 색은 전경색.</li>
+  <li><span class="num">2</span><b>입력 칸</b> — 누른 곳에 바로 나타납니다. <kbd>Enter</kbd>는 줄바꿈.</li>
+</ol>
+<ol class="steps">
+  <li>텍스트 도구(<kbd>T</kbd>)를 고르고 글을 넣을 곳을 누릅니다.</li>
+  <li>글을 입력합니다. 옵션 막대에서 글꼴·크기 등을 바꿉니다.</li>
+  <li><kbd>Ctrl</kbd>+<kbd>Enter</kbd>, 다른 곳 누르기, 도구 바꾸기 중 하나로 적용됩니다. <kbd>Esc</kbd>는 취소.</li>
+</ol>
+<p>텍스트는 <b>텍스트 레이어</b>가 되어 나중에 다시 고칠 수 있습니다. 텍스트 도구로 그 글자를 누르거나, 레이어 썸네일을 더블클릭하세요. 텍스트 레이어에 픽셀을 직접 칠하면 일반 레이어가 되어 글자를 고칠 수 없게 됩니다.</p>
+
+<h2 id="layers">레이어</h2>
+<figure class="small"><img src="img/image-layers.png" alt="레이어 패널" /><figcaption>조정 레이어(색조/채도)를 추가한 레이어 패널</figcaption></figure>
+<ol class="parts">
+  <li><span class="num">1</span><b>혼합 모드·불투명도</b> — 고른 레이어(또는 그룹)에 적용. 혼합 모드는 곱하기·스크린·오버레이 등 16가지.</li>
+  <li><span class="num">2</span><b>레이어 목록</b> — 위가 앞. 눈(👁)으로 보이기, 이름 더블클릭으로 이름 바꾸기, 끌어서 순서 바꾸기. <kbd>Ctrl</kbd>/<kbd>Shift</kbd>+클릭으로 여러 개 고르기.</li>
+  <li><span class="num">3</span><b>레이어 단추</b> — 새 레이어, 복제, 위/아래로, 아래와 병합, 그룹으로 묶기, 클리핑 마스크, 투명 픽셀 잠금, 삭제.</li>
+</ol>
+<h3>그룹·클리핑 마스크</h3>
+<ul>
+  <li><b>그룹</b>(<kbd>Ctrl</kbd>+<kbd>G</kbd>): 여러 레이어를 묶어 함께 숨기거나 불투명도·혼합 모드를 줍니다. 그룹 머리를 끌면 통째로 옮깁니다. 풀기 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd>.</li>
+  <li><b>클리핑 마스크</b>(<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>G</kbd>): 바로 아래 레이어의 모양 안에만 보이게 합니다(↳ 표시).</li>
+</ul>
+<h3>레이어 마스크</h3>
+<p><b>레이어 &gt; 마스크 추가</b>(모두 보이기 / 선택 영역만 / 모두 숨기기). 마스크 썸네일을 누르면 마스크를 편집하고, 흰색으로 칠하면 보이고 검정이면 숨겨집니다. <kbd>Shift</kbd>+클릭으로 잠시 끄기, <b>마스크 적용</b>으로 픽셀에 굽기.</p>
+<h3>조정 레이어</h3>
+<figure><img src="img/image-adjust-layer.png" alt="조정 레이어 적용" /><figcaption>색조/채도 조정 레이어 — 아래 그림 전체가 바뀌지만 원본 픽셀은 그대로</figcaption></figure>
+<p><b>레이어 &gt; 새 조정 레이어</b>: 레벨·곡선·밝기/대비·색조/채도 등 11가지 보정을 원본을 바꾸지 않고 적용합니다. 마스크를 검정으로 칠한 곳은 적용되지 않고, 불투명도로 세기를 조절합니다. 더블클릭하면 값을 다시 고칩니다.</p>
+<h3>레이어 스타일</h3>
+<p><b>레이어 &gt; 레이어 스타일</b>: 그림자(색·불투명도·각도·거리·크기)와 바깥 획(색·굵기). 원본은 그대로 두고 합성할 때 그려집니다.</p>
+
+<h2 id="adjust">조정과 필터</h2>
+<figure><img src="img/image-levels.png" alt="레벨 대화상자" /><figcaption>레벨 (<kbd>Ctrl</kbd>+<kbd>L</kbd>) — 히스토그램을 보며 조절, 값을 움직이면 캔버스에 바로 미리보기</figcaption></figure>
+<p>조정·필터는 <b>지금 레이어</b>(선택 영역이 있으면 그 안)에 적용됩니다. 원본을 보존하려면 조정 레이어를 쓰세요.</p>
+<table>
+  <tr><th>조정</th><th>내용</th></tr>
+  <tr><td>밝기/대비</td><td>전체 밝기와 대비</td></tr>
+  <tr><td>레벨 <kbd>Ctrl</kbd>+<kbd>L</kbd></td><td>검정·회색(감마)·흰색 점, 출력 범위, 채널별</td></tr>
+  <tr><td>곡선 <kbd>Ctrl</kbd>+<kbd>M</kbd></td><td>곡선 위 점을 끌어 톤 조절 (누르면 점 추가, 밖으로 끌면 삭제), 채널별</td></tr>
+  <tr><td>노출·활기</td><td>노출(스톱)·오프셋·감마 / 채도 낮은 색 위주로 채도 올리기</td></tr>
+  <tr><td>색조/채도 <kbd>Ctrl</kbd>+<kbd>U</kbd></td><td>색조 돌리기, 채도·밝기</td></tr>
+  <tr><td>색상 균형 <kbd>Ctrl</kbd>+<kbd>B</kbd></td><td>어두운/중간/밝은 영역별 청록↔빨강·자홍↔초록·노랑↔파랑</td></tr>
+  <tr><td>흑백·색상 반전·임계값·포스터화</td><td>바로 적용 또는 값 지정</td></tr>
+  <tr><td>자동 레벨 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd></td><td>채널마다 어두운/밝은 끝을 맞춤</td></tr>
+</table>
+<p><b>필터</b>: 가우시안 흐림, 동작 흐림(각도·거리), 선명하게(양·반경), 노이즈 추가(컬러/흑백), 모자이크.</p>
+
+<h2 id="view">눈금자·안내선·격자</h2>
+<figure><img src="img/image-rulers.png" alt="눈금자와 안내선, 격자" /><figcaption>눈금자(<kbd>Ctrl</kbd>+<kbd>R</kbd>), 안내선, 격자(<kbd>Ctrl</kbd>+<kbd>'</kbd>)를 켠 상태</figcaption></figure>
+<ul>
+  <li><b>안내선</b>: 눈금자에서 캔버스로 끌어 만듭니다. 이동 도구로 옮기고, 눈금자로 되돌려 놓으면 지워집니다. <b>보기 &gt; 새 안내선</b>으로 정확한 위치에.</li>
+  <li><b>스냅</b>(<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>;</kbd>, 기본 켬): 선택·도형·자르기·이동·변형이 안내선·격자·문서 가장자리·가운데에 붙습니다.</li>
+  <li>안내선은 <code>.uedi</code>에 저장됩니다.</li>
+</ul>
+
+<h2 id="menus">메뉴 전체</h2>
+<figure class="small"><img src="img/image-menu-image.png" alt="이미지 메뉴" /><figcaption>이미지 메뉴 — 크기, 캔버스 크기, 선택 영역으로 자르기, 자유 변형, 회전·반전, 병합</figcaption></figure>
+<figure class="small"><img src="img/image-menu-adjust.png" alt="조정 메뉴" /><figcaption>조정 메뉴</figcaption></figure>
+<figure class="small"><img src="img/image-menu-filter.png" alt="필터 메뉴" /><figcaption>필터 메뉴</figcaption></figure>
+<figure class="small"><img src="img/image-menu-select.png" alt="선택 메뉴" /><figcaption>선택 메뉴 — 복사·붙여넣기, 선택 조작, 가장자리 다듬기, 지우기·채우기</figcaption></figure>
+<figure class="small"><img src="img/image-menu-view.png" alt="보기 메뉴" /><figcaption>보기 메뉴</figcaption></figure>
+<figure class="small"><img src="img/image-menu-layer.png" alt="레이어 메뉴" /><figcaption>레이어 메뉴 — 레이어·그룹·클리핑·마스크·조정 레이어·스타일·텍스트 편집</figcaption></figure>
+
+<h2 id="keys">단축키</h2>
+<table>
+  <tr><th>단축키</th><th>동작</th></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd>, <kbd>Ctrl</kbd>+<kbd>Y</kbd></td><td>실행 취소 / 다시 실행</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>S</kbd> / <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></td><td>저장 / 다른 이름으로 저장</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>N</kbd> / <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd></td><td>새 이미지 / 새 레이어</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>J</kbd> / <kbd>Ctrl</kbd>+<kbd>E</kbd></td><td>레이어 복제 / 아래와 병합</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>A</kbd> / <kbd>Ctrl</kbd>+<kbd>D</kbd> / <kbd>Delete</kbd></td><td>전체 선택 / 선택 해제 / 선택 영역 지우기</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd></td><td>선택 반전</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>R</kbd></td><td>가장자리 다듬기</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>T</kbd></td><td>자유 변형</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>G</kbd> / <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd> / <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>G</kbd></td><td>그룹 / 그룹 해제 / 클리핑 마스크</td></tr>
+  <tr><td><kbd>Alt</kbd>+<kbd>Backspace</kbd></td><td>선택 영역을 전경색으로 채우기</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>I</kbd> / <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>U</kbd></td><td>색상 반전 / 흑백</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>L</kbd> / <kbd>M</kbd> / <kbd>U</kbd> / <kbd>B</kbd></td><td>레벨 / 곡선 / 색조·채도 / 색상 균형</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd></td><td>자동 레벨</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>C</kbd> / <kbd>X</kbd> / <kbd>V</kbd></td><td>복사 / 잘라내기 / 붙여넣기(새 레이어)</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>R</kbd> / <kbd>Ctrl</kbd>+<kbd>;</kbd> / <kbd>Ctrl</kbd>+<kbd>'</kbd></td><td>눈금자 / 안내선 / 격자</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>0</kbd> / <kbd>Ctrl</kbd>+<kbd>1</kbd></td><td>화면에 맞춤 / 100%</td></tr>
+  <tr><td>방향키 (<kbd>Shift</kbd>)</td><td>선택 도구일 때 선택 테두리 1px (10px) 이동</td></tr>
+  <tr><td><kbd>[</kbd> <kbd>]</kbd></td><td>브러시 크기</td></tr>
+  <tr><td><kbd>X</kbd></td><td>전경색·배경색 바꾸기</td></tr>
+  <tr><td><kbd>Space</kbd> + 끌기</td><td>화면 이동</td></tr>
+</table>
+
+<h2 id="limits">알아 둘 점</h2>
+<ul>
+  <li>레이어는 항상 문서 크기입니다. 캔버스 밖으로 밀어낸 픽셀은 잘립니다.</li>
+  <li>그룹 안에 그룹은 넣을 수 없습니다(한 단계).</li>
+  <li>실행 취소 기록은 파일에 저장되지 않습니다. 메모리 1GB 까지 보관합니다.</li>
+  <li>WebP 는 무손실로만 저장합니다.</li>
+</ul>
+</main>
+</div>
+</body>
+</html>
