@@ -1,0 +1,11 @@
+{
+  "version": "0.7.0",
+  "notes": "## 새 기능\n\n### 동영상 편집기 (크게 확장)\n- **화면 효과**: 클립마다 위치·크기·회전·불투명도·뒤집기·자르기, 색 보정(밝기·대비·채도·색조·흐림), 필터 8종\n- **오버레이 트랙 3줄**: 화면 속 화면·로고·워터마크. **크로마 키(그린 스크린)** — 미리보기를 눌러 지울 색 고르기\n- **미리보기에서 직접 편집**: 고른 클립·텍스트를 끌어 옮기기, 모서리로 크기, 손잡이로 회전\n- **키 프레임 애니메이션**(K): 위치·크기·회전·불투명도. 움직임 프리셋(천천히 확대, 좌우로 훑기 등)\n- **화면 전환 13종**: 디졸브, 검은/흰 화면 거쳐, 닦아내기·밀어내기 4방향, 확대, 원형\n- **텍스트 꾸미기**: 글꼴·외곽선·그림자·정렬·띠 색, 등장/퇴장 효과(타자기 포함), 스타일 템플릿 7종(하단 이름표·큰 제목 등)\n- **타임라인**: 소리 파형, 마커(M), 복사·붙여넣기·복제(Ctrl+C/V/D), 정지 프레임, 소리 분리, 재생 위치 앞/뒤 잘라 내기(Q/W), 보관함에서 끌어 놓기\n- **소리**: 속도를 바꿔도 음높이 유지, 배경 음악 자동 덕킹, 내레이션 녹음, 미리보기에서 100% 초과 볼륨\n- **내보내기**: H.265·AV1(기기가 지원할 때), GIF, 소리만(WAV·M4A), fps 선택, I/O 로 표시한 구간만. 📷 지금 화면을 사진으로 저장\n\n### 마크다운 편집기\n- 표 편집 도우미(Tab 으로 칸 이동·열 맞춤, 행·열 추가·삭제·정렬), 목차 자동 생성(저장할 때 갱신)\n- 수식(`$…$`, KaTeX)·Mermaid 다이어그램 — 미리보기와 HTML 내보내기\n\n### HTML 편집기\n- 서식 자동 정리(Shift+Alt+F, 선택한 줄만도)\n- 폴더 열기(파일 트리·새 파일), 저장하지 않은 CSS·JS 도 미리보기에 반영\n- 여러 파일에서 찾아 바꾸기(Ctrl+Shift+F, 정규식·단어·대소문자)\n\n### 웹 버전\n- PDF 글자 인식(OCR) — Tesseract.js (처음 쓸 때 약 8MB 내려받음)\n\n## 고친 점\n- 동영상: 재생 중 위치를 옮기면 일시 정지 뒤에도 시간이 흐르던 문제\n- 동영상: 속성의 볼륨 슬라이더가 150% 를 100% 로 보여 주던 문제\n\n## 알아 둘 점\n- 이 버전에서 저장한 동영상 프로젝트(`.uevp`)는 예전 버전에서 열리지 않습니다 (효과를 잃지 않도록 거부). 예전 프로젝트는 그대로 열립니다.\n- 새로 넣는 영상 클립은 \"음높이 유지\"가 기본으로 켜집니다.\n\n## 설치\n- `*-setup.exe`: 일반 설치 (사용자 단위, 관리자 권한 불필요)\n- `*.msi`: 관리 배포용\n\n코드 서명이 없어 처음 실행 시 Windows SmartScreen 경고가 뜰 수 있습니다 (\"추가 정보\" → \"실행\").\n",
+  "pub_date": "2026-12-10T05:44:03Z",
+  "platforms": {
+    "windows-x86_64": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRcU5NOE9uejVydE05Y0NQSU1QWWM5dE5JSTgxSlZuRkE0dHRoZjVQL2xkV3lWR3JJWlRLVnBDY0pyelRLUG1wZXk0WVBxRW9zVll0ZzU5SWxBdTFPNHZrTlR5RERad2dzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODgxMTM1CWZpbGU6VV9FZGdlRGVza18wLjcuMF94NjQtc2V0dXAuZXhlCXZlcnNpb246MC43LjAKTDc2QjZmZmorc1VCeWtrSXRPYlJYcUQzdTM0WTFoWnY2WGdia0pMOXY3UGh4Q0RHWVFBK2sxTFZkeUFHRFYzZ0xMSW9IQWdyMjgvUlI4RCtYRlljQWc9PQo=",
+      "url": "https://idool1217.github.io/U_EdgeDesk-web/updates/U_EdgeDesk_0.7.0_x64-setup.exe"
+    }
+  }
+}
