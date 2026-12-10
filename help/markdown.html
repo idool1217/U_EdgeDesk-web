@@ -18,6 +18,7 @@
   <li><a href="#table">표 편집</a></li>
   <li><a href="#toc">목차 자동 생성</a></li>
   <li><a href="#syntax">마크다운 문법 요약</a></li>
+  <li><a href="#math">수식과 다이어그램</a></li>
   <li><a href="#preview">미리보기</a></li>
   <li><a href="#export">HTML·PDF 로 내보내기</a></li>
   <li><a href="#text">일반 텍스트(.txt)</a></li>
@@ -81,6 +82,19 @@
   <tr><td><code>```rust</code> … <code>```</code></td><td>코드 블록 (언어별 강조)</td></tr>
   <tr><td><code>글[^1]</code> + <code>[^1]: 설명</code></td><td>각주</td></tr>
 </table>
+
+<h2 id="math">수식과 다이어그램</h2>
+<ul>
+  <li><b>수식</b> — <code>$x^2$</code> 처럼 <code>$</code> 사이에 쓰면 글 속 수식, 줄을 따로 잡아 <code>$$</code> 와 <code>$$</code> 사이에 쓰면 가운데 놓인 수식이 됩니다. LaTeX 문법(<code>\frac{a}{b}</code>, <code>\sum_{i=1}^{n}</code>, <code>\sqrt{x}</code> 등)을 씁니다.</li>
+  <li><code>$</code> 바로 뒤나 닫는 <code>$</code> 바로 앞에 공백이 있거나 <code>{ }</code> 짝이 맞지 않으면 수식으로 보지 않습니다. 그래서 "가격은 $5 와 $10" 같은 글은 그대로 나옵니다.</li>
+  <li><b>다이어그램</b> — 코드 블록의 언어를 <code>mermaid</code> 로 쓰면 순서도·시퀀스·간트 차트 등이 그림으로 나옵니다. 예:
+<pre><code>```mermaid
+graph LR
+  A[시작] --&gt; B{확인}
+  B --&gt;|예| C[끝]
+```</code></pre></li>
+  <li>문법이 틀리면 그 자리에 빨간 <b>오류</b> 상자가 나옵니다. 수식·다이어그램은 <b>HTML 내보내기</b>와 <b>인쇄/PDF</b>에도 그대로 들어갑니다(내보낸 HTML 은 인터넷 연결 없이도 보입니다).</li>
+</ul>
 
 <h2 id="preview">미리보기</h2>
 <ul>
