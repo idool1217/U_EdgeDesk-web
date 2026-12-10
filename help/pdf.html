@@ -24,6 +24,7 @@
   <li><a href="#redact">영역 가리기</a></li>
   <li><a href="#search">검색·글자 복사</a></li>
   <li><a href="#docmenu">문서 메뉴</a></li>
+  <li><a href="#merge">여러 PDF 합치기</a></li>
   <li><a href="#compare">다른 PDF 와 비교</a></li>
   <li><a href="#decor">워터마크·쪽 번호</a></li>
   <li><a href="#crop">자르기·분할·변환</a></li>
@@ -78,7 +79,7 @@
 <h2 id="pages">페이지 다루기</h2>
 <figure class="small"><img src="img/pdf-pages.png" alt="페이지 패널" /><figcaption>옆 패널의 페이지 탭</figcaption></figure>
 <ol class="parts">
-  <li><span class="num">1</span><b>페이지 단추</b> — ⟲ ⟳ 회전, 복제, 삭제, 빈 페이지 삽입, <b>PDF 삽입</b>(다른 PDF 의 페이지를 현재 쪽 뒤에 — 병합), <b>추출</b>(고른 페이지만 새 PDF 로 저장).</li>
+  <li><span class="num">1</span><b>페이지 단추</b> — ⟲ ⟳ 회전, 복제, 삭제, 빈 페이지 삽입, <b>PDF 삽입</b>(다른 PDF 의 페이지 끼워 넣기 — 파일을 여러 개 고를 수 있고, 넣을 위치(현재 쪽 앞·뒤, 맨 앞, 맨 뒤)와 쪽 범위(예: <code>1-3,5,8-</code>)를 정합니다), <b>추출</b>(고른 페이지만 새 PDF 로 저장).</li>
   <li><span class="num">2</span><b>썸네일</b> — 누르면 그 쪽으로 이동. <kbd>Ctrl</kbd>/<kbd>Shift</kbd>+클릭으로 여러 쪽 고르기, 끌어서 순서 바꾸기. 페이지 단추는 고른 쪽들에 적용됩니다.</li>
 </ol>
 <p><kbd>PageUp</kbd>/<kbd>PageDown</kbd>으로 쪽 이동, <kbd>Ctrl</kbd>+<kbd>A</kbd>로 모든 쪽 고르기.</p>
@@ -139,6 +140,12 @@
 <h2 id="docmenu">문서 메뉴</h2>
 <figure class="small"><img src="img/pdf-menu-doc.png" alt="문서 메뉴" /><figcaption>도구 막대의 <b>문서</b> 메뉴</figcaption></figure>
 <p>워터마크·머리글/바닥글, 페이지 자르기, 분할 저장, 이미지로 내보내기, 글자 인식, 디지털 서명, 문서 속성, 목차, 암호를 여기서 합니다.</p>
+
+<h2 id="merge">여러 PDF 합치기</h2>
+<ul>
+  <li><b>문서 &gt; 여러 PDF 합치기…</b>에서 PDF 를 여러 개 고르면, 고른 순서대로 이어 붙인 <b>새 문서</b>가 열립니다. 원본 파일은 바뀌지 않고, 저장하면 새 파일로 만들어집니다.</li>
+  <li>이미 연 문서에 다른 PDF 를 끼워 넣으려면 옆 패널의 <b>PDF 삽입</b>(또는 <b>문서 &gt; 다른 PDF 의 페이지 삽입…</b>)을 씁니다. 합친 뒤에는 썸네일을 끌어 순서를 바꾸거나 필요 없는 쪽을 지울 수 있습니다.</li>
+</ul>
 
 <h2 id="compare">다른 PDF 와 비교</h2>
 <p>계약서·보고서의 예전 판과 지금 판처럼, 두 PDF 의 <b>달라진 글자</b>를 찾습니다.</p>
